@@ -2,6 +2,42 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.9.0](https://github.com/vazarkevych/growthbook-golang/compare/v0.8.0...v0.9.0) (2026-12-11)
+
+
+### ⚠ BREAKING CHANGES
+
+* Targeting conditions are strict about types: values are no longer converted between types, negated operators always give the opposite result of their positive form, booleans are not ordered, and version operators need two strings or two numbers. Conditions that use an operator or saved group type the SDK does not support always fail, even under $not or $nor. Only strings and numbers can be hash attributes; other values (booleans, arrays, objects, 0 and "") count as missing. Percentage rollouts no longer include one extra hash bucket. Hashing uses UTF-16 code units, like the JavaScript SDK, which changes bucketing only for ids and experiment or feature keys that contain non-ASCII characters (such as é, CJK or emoji); ASCII ids and keys are unaffected.
+
+### Features
+
+* add FeaturesRefreshHandler for refresh lifecycle observability ([#71](https://github.com/vazarkevych/growthbook-golang/issues/71)) ([69af82f](https://github.com/vazarkevych/growthbook-golang/commit/69af82f30d71114f57e2ea86edb7c434cbe923c3))
+* add Interleave for team-draft interleaving experiments ([#124](https://github.com/vazarkevych/growthbook-golang/issues/124)) ([4701fc5](https://github.com/vazarkevych/growthbook-golang/commit/4701fc531a0621435cf20308ce5ae5718bb2df32))
+* add InterleaveRankers accessors for pre-computing rankings ([#118](https://github.com/vazarkevych/growthbook-golang/issues/118)) ([46467c0](https://github.com/vazarkevych/growthbook-golang/commit/46467c04c7f895d22bd33598d0051b4b3dda853c))
+* add interleaving experiments ([f3f950d](https://github.com/vazarkevych/growthbook-golang/commit/f3f950d8f421756f607680e3283fd84c2e0e8692))
+* add ReducePayload, Client.ReducePayload and PruneCondition to shrink a payload to what one user needs ([bd5eff2](https://github.com/vazarkevych/growthbook-golang/commit/bd5eff2e0444359425c4ca1e52226e6a12edf331))
+* add remote saved groups (savedGroupReferencesRemote) ([#111](https://github.com/vazarkevych/growthbook-golang/issues/111)) ([bfe3778](https://github.com/vazarkevych/growthbook-golang/commit/bfe3778ae1824dc07e0a763c35537a22545e3f9c))
+* align with spec 0.12.0 (strict types, condition edge cases, bucketing, payload reduction) ([#106](https://github.com/vazarkevych/growthbook-golang/issues/106)) ([bd5eff2](https://github.com/vazarkevych/growthbook-golang/commit/bd5eff2e0444359425c4ca1e52226e6a12edf331))
+* **tracking:** add option to disable feature usage events ([#115](https://github.com/vazarkevych/growthbook-golang/issues/115)) ([c419c21](https://github.com/vazarkevych/growthbook-golang/commit/c419c21e218900bfb3b315d41abe0a235837db40))
+
+
+### Bug Fixes
+
+* evaluate json.Number attributes as numbers ([#122](https://github.com/vazarkevych/growthbook-golang/issues/122)) ([c73051a](https://github.com/vazarkevych/growthbook-golang/commit/c73051a4a21789dfafe32707a1366ffd8efc59cf))
+* keep the newest payload when two updates race ([#119](https://github.com/vazarkevych/growthbook-golang/issues/119)) ([11b821f](https://github.com/vazarkevych/growthbook-golang/commit/11b821f69bfe8863e8b246c0ce5478b46b1e7b78))
+* prevent FMA fusion in getBucketRanges ([#103](https://github.com/vazarkevych/growthbook-golang/issues/103)) ([0793fae](https://github.com/vazarkevych/growthbook-golang/commit/0793faef39175d8c349f96562e3ea5ab500d5fd4))
+* **tracking:** default ingestor host to us-east-1.gb-ingest.com ([#117](https://github.com/vazarkevych/growthbook-golang/issues/117)) ([839f484](https://github.com/vazarkevych/growthbook-golang/commit/839f484b3d568315d34708f789cdcabbd3fe809c))
+
+
+### Performance Improvements
+
+* cut evaluation allocations, speed up legacy string groups and version padding ([#114](https://github.com/vazarkevych/growthbook-golang/issues/114)) ([3e99e8c](https://github.com/vazarkevych/growthbook-golang/commit/3e99e8c43e0f236eb38aa101ad91d5e3b134b1fd))
+
+
+### Reverts
+
+* "feat: add interleaving experiments" ([e926d07](https://github.com/vazarkevych/growthbook-golang/commit/e926d07ef8c9c0fbc1fc14c4cdbcda6d9c901437))
+
 ## [0.8.0](https://github.com/growthbook/growthbook-golang/compare/v0.7.0...v0.8.0) (2026-11-20)
 
 
